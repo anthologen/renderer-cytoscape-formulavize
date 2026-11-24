@@ -43,7 +43,11 @@ import {
 } from "./cyPopperExtender.js";
 import { diffCyElements, applyDataUpdates } from "./cyDiffer.js";
 import { Dag } from "@formulavize/compiler-frontend-fiz/dag";
-import { saveAs } from "file-saver";
+// file-saver is CommonJS, so it is imported by default and destructured:
+// a named import survives a bundler but not Node's ESM loader, which
+// this package's published build has to go through.
+import FileSaver from "file-saver";
+const { saveAs } = FileSaver;
 import { FileExportOptions } from "@formulavize/renderer-api-formulavize";
 
 declare module "cytoscape-popper" {
