@@ -5,16 +5,16 @@ import {
   PresetLayoutOptions,
 } from "cytoscape";
 import { Dag } from "@formulavize/compiler-frontend-fiz/dag";
-import { LAYOUT_PROPERTY } from "./constants";
-import { getCytoscapeDirectiveProperties } from "./cyRendererDirectives";
-import { buildLayoutOptions } from "./cyLayoutSchema";
+import { LAYOUT_PROPERTY } from "./constants.js";
+import { getCytoscapeDirectiveProperties } from "./cyRendererDirectives.js";
+import { buildLayoutOptions } from "./cyLayoutSchema.js";
 import {
   CyLayoutName,
   CyLayoutProvider,
   getLayoutProvider,
   MANUAL_CYTOSCAPE_LAYOUT,
   resolveLayoutName,
-} from "./layouts";
+} from "./layouts/index.js";
 
 export type { CyLayoutName };
 

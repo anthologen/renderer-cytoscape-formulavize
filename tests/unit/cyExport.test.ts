@@ -1,7 +1,7 @@
 import { describe, test, expect, vi } from "vitest";
 import { Core } from "cytoscape";
-import { exportCyToBlob } from "src/renderers/cyDag/cyExport";
-import { ExportFormat } from "src/rendererApi";
+import { exportCyToBlob } from "src/cyExport";
+import { ExportFormat } from "@formulavize/renderer-api-formulavize";
 
 function makeStubCy() {
   const png = vi.fn(() => new Blob(["png"]));

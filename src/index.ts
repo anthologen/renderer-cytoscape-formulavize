@@ -1,6 +1,6 @@
-import { RendererPlugin } from "../../rendererApi";
+import { RendererPlugin } from "@formulavize/renderer-api-formulavize";
 import CytoscapeRenderer from "./CytoscapeRenderer.vue";
-import { cytoscapeRendererMeta } from "./meta";
+import { cytoscapeRendererMeta } from "./meta.js";
 
 /**
  * The cytoscape DAG renderer, as the app consumes it.

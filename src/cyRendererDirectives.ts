@@ -1,9 +1,9 @@
 import { Dag, StyleProperties } from "@formulavize/compiler-frontend-fiz/dag";
-import { getRendererDirectiveProperties } from "../../rendererApi";
+import { getRendererDirectiveProperties } from "@formulavize/renderer-api-formulavize";
 import {
   BACKGROUND_COLOR_PROPERTY,
   CYTOSCAPE_RENDERER_NAME,
-} from "./constants";
+} from "./constants.js";
 
 /**
  * Resolved properties from this dag's '^cytoscape' directive block.

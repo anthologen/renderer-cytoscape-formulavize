@@ -1,5 +1,5 @@
 import type cytoscape from "cytoscape";
-import { getLayoutProviderByCyName } from "./layouts";
+import { getLayoutProviderByCyName } from "./layouts/index.js";
 
 // The cytoscape module is taken as an argument rather than imported: the CLI
 // imports cytoscape only after installing its jsdom globals, so this module must

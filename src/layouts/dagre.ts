@@ -1,4 +1,4 @@
-import { CyLayoutProvider, LayoutOptionSpec } from "./types";
+import { CyLayoutProvider, LayoutOptionSpec } from "./types.js";
 import {
   parseEnum,
   parseNonNegative,
@@ -7,7 +7,7 @@ import {
   upperCase,
   lowerCase,
   SHARED_OPTIONS,
-} from "./optionParsers";
+} from "./optionParsers.js";
 
 // https://github.com/cytoscape/cytoscape.js-dagre#api
 const DAGRE_OPTIONS: LayoutOptionSpec[] = [

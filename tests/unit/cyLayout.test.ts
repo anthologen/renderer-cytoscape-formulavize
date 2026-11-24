@@ -6,7 +6,7 @@ import {
   getLayoutSignature,
   isManualLayout,
   makeLayoutOptions,
-} from "src/renderers/cyDag/cyLayout";
+} from "src/cyLayout";
 
 function makeDagWithDirective(
   rendererName: string,

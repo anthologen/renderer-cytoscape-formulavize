@@ -1,9 +1,5 @@
 import { describe, test, expect } from "vitest";
-import {
-  makeCyNodes,
-  makeCyEdges,
-  makeCyElements,
-} from "src/renderers/cyDag/cyGraphFactory";
+import { makeCyNodes, makeCyEdges, makeCyElements } from "src/cyGraphFactory";
 import { Dag } from "@formulavize/compiler-frontend-fiz/dag";
 
 describe("makes cytoscape elements", () => {

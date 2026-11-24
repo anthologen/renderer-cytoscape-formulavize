@@ -1,5 +1,5 @@
-import { CyLayoutProvider, LayoutOptionSpec } from "./types";
-import { SHARED_OPTIONS } from "./optionParsers";
+import { CyLayoutProvider, LayoutOptionSpec } from "./types.js";
+import { SHARED_OPTIONS } from "./optionParsers.js";
 
 // https://js.cytoscape.org/#layouts/preset
 // 'manual' hands placement to the user, so it runs cytoscape's 'preset' layout,

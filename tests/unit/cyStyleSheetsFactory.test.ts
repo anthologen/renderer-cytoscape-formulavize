@@ -11,7 +11,7 @@ import {
   makeGlobalStyleSheets,
   getBaseStylesheet,
   makeCyStylesheets,
-} from "src/renderers/cyDag/cyStyleSheetsFactory";
+} from "src/cyStyleSheetsFactory";
 import { DESCRIPTION_PROPERTY } from "@formulavize/compiler-frontend-fiz/constants";
 import { Dag, DagElement } from "@formulavize/compiler-frontend-fiz/dag";
 

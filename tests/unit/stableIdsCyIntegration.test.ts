@@ -10,7 +10,7 @@ import {
 import { makeDag } from "@formulavize/compiler-frontend-fiz/dagFactory";
 import { Compiler } from "@formulavize/compiler-frontend-fiz/driver";
 import { ImportResolver } from "@formulavize/compiler-frontend-fiz/importCacher";
-import { makeCyElements } from "src/renderers/cyDag/cyGraphFactory";
+import { makeCyElements } from "src/cyGraphFactory";
 import cytoscape from "cytoscape";
 
 // No recipe here imports anything, so the resolver should never be reached.

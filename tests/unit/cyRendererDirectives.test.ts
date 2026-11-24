@@ -3,7 +3,7 @@ import { Dag } from "@formulavize/compiler-frontend-fiz/dag";
 import {
   getCytoscapeDirectiveProperties,
   getCanvasBackgroundColor,
-} from "src/renderers/cyDag/cyRendererDirectives";
+} from "src/cyRendererDirectives";
 
 describe("renderer directive properties", () => {
   test("no directive", () => {

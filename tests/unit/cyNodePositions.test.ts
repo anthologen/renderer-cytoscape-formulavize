@@ -1,9 +1,6 @@
 import { describe, test, expect } from "vitest";
 import cytoscape, { Core, ElementsDefinition, NodeSingular } from "cytoscape";
-import {
-  captureNodePositions,
-  applyNodePositions,
-} from "src/renderers/cyDag/cyNodePositions";
+import { captureNodePositions, applyNodePositions } from "src/cyNodePositions";
 
 function makeCy(elements: ElementsDefinition): Core {
   return cytoscape({ headless: true, elements });

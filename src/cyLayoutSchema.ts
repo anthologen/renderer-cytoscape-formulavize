@@ -1,6 +1,6 @@
 import { StyleProperties } from "@formulavize/compiler-frontend-fiz/dag";
-import { getLayoutProvider } from "./layouts";
-import { CyLayoutName, LayoutOptionBag, OptionGroup } from "./layouts/types";
+import { getLayoutProvider } from "./layouts/index.js";
+import { CyLayoutName, LayoutOptionBag, OptionGroup } from "./layouts/types.js";
 
 export type { CyLayoutName };
 

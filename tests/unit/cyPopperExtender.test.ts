@@ -10,7 +10,7 @@ import {
   makeCyPopperMapFromDag,
   setupCyPoppers,
   getPopperReferencePosition,
-} from "src/renderers/cyDag/cyPopperExtender";
+} from "src/cyPopperExtender";
 import { DESCRIPTION_PROPERTY } from "@formulavize/compiler-frontend-fiz/constants";
 import { Dag, StyleProperties } from "@formulavize/compiler-frontend-fiz/dag";
 import { Core } from "cytoscape";

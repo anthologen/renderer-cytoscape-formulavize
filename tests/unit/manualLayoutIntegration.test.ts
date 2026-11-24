@@ -1,15 +1,9 @@
 import { describe, test, expect } from "vitest";
 import cytoscape, { Core } from "cytoscape";
 import { Compiler } from "@formulavize/compiler-frontend-fiz/driver";
-import { makeCyElements } from "src/renderers/cyDag/cyGraphFactory";
-import {
-  makeLayoutOptions,
-  isManualLayout,
-} from "src/renderers/cyDag/cyLayout";
-import {
-  captureNodePositions,
-  applyNodePositions,
-} from "src/renderers/cyDag/cyNodePositions";
+import { makeCyElements } from "src/cyGraphFactory";
+import { makeLayoutOptions, isManualLayout } from "src/cyLayout";
+import { captureNodePositions, applyNodePositions } from "src/cyNodePositions";
 
 const MANUAL_DIRECTIVE = '^cytoscape{ layout: "manual" }\n';
 

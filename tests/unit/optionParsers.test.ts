@@ -9,7 +9,7 @@ import {
   parsePositive,
   sortByInsertionOrder,
   upperCase,
-} from "src/renderers/cyDag/layouts/optionParsers";
+} from "src/layouts/optionParsers";
 
 function makeOrderedNode(order: number[]): NodeSingular {
   return { data: () => order } as unknown as NodeSingular;

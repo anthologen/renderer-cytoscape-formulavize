@@ -3,7 +3,7 @@ import cytoscape from "cytoscape";
 import {
   ensureLayoutRegistered,
   resetRegisteredLayouts,
-} from "src/renderers/cyDag/cyLayoutExtensions";
+} from "src/cyLayoutExtensions";
 
 // Only 'use' is exercised, so a stub stands in for the cytoscape module.
 function makeCytoscapeStub() {

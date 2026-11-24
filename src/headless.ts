@@ -5,15 +5,15 @@ import {
   ExportFormat,
   HeadlessRenderOptions,
   RendererDescriptor,
-} from "../../rendererApi";
-import { cytoscapeRendererMeta } from "./meta";
-import { makeCyElements } from "./cyGraphFactory";
-import { makeCyStylesheets } from "./cyStyleSheetsFactory";
-import { getCanvasBackgroundColor } from "./cyRendererDirectives";
-import { makeLayoutOptions } from "./cyLayout";
-import { ensureLayoutRegistered } from "./cyLayoutExtensions";
-import { exportCyToBlob } from "./cyExport";
-import { addDescriptionGhostNodes } from "./cyPopperExtender";
+} from "@formulavize/renderer-api-formulavize";
+import { cytoscapeRendererMeta } from "./meta.js";
+import { makeCyElements } from "./cyGraphFactory.js";
+import { makeCyStylesheets } from "./cyStyleSheetsFactory.js";
+import { getCanvasBackgroundColor } from "./cyRendererDirectives.js";
+import { makeLayoutOptions } from "./cyLayout.js";
+import { ensureLayoutRegistered } from "./cyLayoutExtensions.js";
+import { exportCyToBlob } from "./cyExport.js";
+import { addDescriptionGhostNodes } from "./cyPopperExtender.js";
 
 const CONTAINER_WIDTH = 1024;
 const CONTAINER_HEIGHT = 768;

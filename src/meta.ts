@@ -1,6 +1,9 @@
-import { ExportFormat, RendererDescriptor } from "../../rendererApi";
-import { cytoscapeCompletions } from "./completions";
-import { CYTOSCAPE_RENDERER_NAME } from "./constants";
+import {
+  ExportFormat,
+  RendererDescriptor,
+} from "@formulavize/renderer-api-formulavize";
+import { cytoscapeCompletions } from "./completions.js";
+import { CYTOSCAPE_RENDERER_NAME } from "./constants.js";
 
 /**
  * The cytoscape renderer minus the component that draws it.

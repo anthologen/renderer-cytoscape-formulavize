@@ -25,26 +25,26 @@ import {
 } from "@floating-ui/dom";
 // @ts-expect-error: missing types
 import svg from "cytoscape-svg";
-import { makeCyElements } from "./cyGraphFactory";
-import { makeCyStylesheets } from "./cyStyleSheetsFactory";
-import { getCanvasBackgroundColor } from "./cyRendererDirectives";
+import { makeCyElements } from "./cyGraphFactory.js";
+import { makeCyStylesheets } from "./cyStyleSheetsFactory.js";
+import { getCanvasBackgroundColor } from "./cyRendererDirectives.js";
 import {
   makeLayoutOptions,
   getLayoutSignature,
   getDagLayoutProvider,
-} from "./cyLayout";
-import { ensureLayoutRegistered } from "./cyLayoutExtensions";
-import { captureNodePositions, applyNodePositions } from "./cyNodePositions";
-import { exportCyToBlob } from "./cyExport";
+} from "./cyLayout.js";
+import { ensureLayoutRegistered } from "./cyLayoutExtensions.js";
+import { captureNodePositions, applyNodePositions } from "./cyNodePositions.js";
+import { exportCyToBlob } from "./cyExport.js";
 import {
   setupCyPoppers,
   addDescriptionGhostNodes,
   PopperCleanup,
-} from "./cyPopperExtender";
-import { diffCyElements, applyDataUpdates } from "./cyDiffer";
+} from "./cyPopperExtender.js";
+import { diffCyElements, applyDataUpdates } from "./cyDiffer.js";
 import { Dag } from "@formulavize/compiler-frontend-fiz/dag";
 import { saveAs } from "file-saver";
-import { FileExportOptions } from "../../rendererApi";
+import { FileExportOptions } from "@formulavize/renderer-api-formulavize";
 
 declare module "cytoscape-popper" {
   // PopperOptions extends ComputePositionConfig from @floating-ui/dom

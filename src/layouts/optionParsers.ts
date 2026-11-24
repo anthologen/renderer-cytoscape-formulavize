@@ -1,6 +1,6 @@
 import { NodeSingular } from "cytoscape";
 import { z } from "zod";
-import { LayoutOptionSpec, OptionParser } from "./types";
+import { LayoutOptionSpec, OptionParser } from "./types.js";
 
 const toOptionParser = <T>(schema: z.ZodType<T>): OptionParser => {
   return (raw: string) => {

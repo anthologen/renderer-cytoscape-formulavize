@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { diffCyElements } from "src/renderers/cyDag/cyDiffer";
+import { diffCyElements } from "src/cyDiffer";
 import { ElementsDefinition } from "cytoscape";
 
 describe("diffCyElements", () => {

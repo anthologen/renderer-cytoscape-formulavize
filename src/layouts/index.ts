@@ -3,11 +3,11 @@ import {
   CyLayoutName,
   CyLayoutProvider,
   DEFAULT_CYTOSCAPE_LAYOUT,
-} from "./types";
-import { dagreLayout } from "./dagre";
-import { breadthfirstLayout } from "./breadthfirst";
-import { elkLayout } from "./elk";
-import { manualLayout } from "./manual";
+} from "./types.js";
+import { dagreLayout } from "./dagre.js";
+import { breadthfirstLayout } from "./breadthfirst.js";
+import { elkLayout } from "./elk.js";
+import { manualLayout } from "./manual.js";
 
 // Option names are taken as-is from each layout's own documentation rather
 // than normalized into a shared vocabulary, so the name in the recipe
@@ -70,4 +70,4 @@ export {
   CYTOSCAPE_LAYOUT_NAMES,
   DEFAULT_CYTOSCAPE_LAYOUT,
   MANUAL_CYTOSCAPE_LAYOUT,
-} from "./types";
+} from "./types.js";

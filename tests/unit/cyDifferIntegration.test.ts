@@ -1,13 +1,9 @@
 import { afterEach, describe, test, expect } from "vitest";
-import {
-  diffCyElements,
-  applyDiff,
-  applyDataUpdates,
-} from "src/renderers/cyDag/cyDiffer";
+import { diffCyElements, applyDiff, applyDataUpdates } from "src/cyDiffer";
 import cytoscape, { Core, ElementsDefinition } from "cytoscape";
 import { Compiler } from "@formulavize/compiler-frontend-fiz/driver";
 import { Dag } from "@formulavize/compiler-frontend-fiz/dag";
-import { makeCyElements } from "src/renderers/cyDag/cyGraphFactory";
+import { makeCyElements } from "src/cyGraphFactory";
 
 describe("diffCyElements integration", () => {
   test("diff from empty to tree produces correct adds", async () => {

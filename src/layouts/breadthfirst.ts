@@ -1,4 +1,4 @@
-import { CyLayoutProvider, LayoutOptionSpec } from "./types";
+import { CyLayoutProvider, LayoutOptionSpec } from "./types.js";
 import {
   parseBoolean,
   parseEnum,
@@ -6,7 +6,7 @@ import {
   sortByInsertionOrder,
   lowerCase,
   SHARED_OPTIONS,
-} from "./optionParsers";
+} from "./optionParsers.js";
 
 // https://js.cytoscape.org/#layouts/breadthfirst
 // Built into cytoscape core, so it needs no extension registration. Note that

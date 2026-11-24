@@ -1,6 +1,9 @@
 import { match } from "ts-pattern";
 import { Core } from "cytoscape";
-import { ExportFormat, FileExportOptions } from "../../rendererApi";
+import {
+  ExportFormat,
+  FileExportOptions,
+} from "@formulavize/renderer-api-formulavize";
 
 /**
  * Export a Cytoscape instance to an image Blob using the format and scaling

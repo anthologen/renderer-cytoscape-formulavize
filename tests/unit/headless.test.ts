@@ -2,8 +2,11 @@ import { describe, test, expect } from "vitest";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { JSDOM } from "jsdom";
 import { Compiler } from "@formulavize/compiler-frontend-fiz/driver";
-import { ExportFormat, HeadlessRenderOptions } from "src/rendererApi";
-import { renderDagToBytes } from "src/renderers/cyDag/headless";
+import {
+  ExportFormat,
+  HeadlessRenderOptions,
+} from "@formulavize/renderer-api-formulavize";
+import { renderDagToBytes } from "src/headless";
 
 const baseOptions: HeadlessRenderOptions = {
   fileType: ExportFormat.PNG,

@@ -1,7 +1,7 @@
 import { describe, test, expect } from "vitest";
-import { PropertyCompletion } from "src/rendererApi";
-import { cytoscapeCompletions } from "src/renderers/cyDag/completions";
-import { DEFAULT_CYTOSCAPE_LAYOUT } from "src/renderers/cyDag/layouts";
+import { PropertyCompletion } from "@formulavize/renderer-api-formulavize";
+import { cytoscapeCompletions } from "src/completions";
+import { DEFAULT_CYTOSCAPE_LAYOUT } from "src/layouts";
 
 function names(properties: PropertyCompletion[]): string[] {
   return properties.map((property) => property.name);

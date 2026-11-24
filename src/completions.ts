@@ -1,11 +1,14 @@
-import { PropertyCompletion, RendererCompletions } from "../../rendererApi";
+import {
+  PropertyCompletion,
+  RendererCompletions,
+} from "@formulavize/renderer-api-formulavize";
 import {
   DESCRIPTION_PREFIX,
   DESCRIPTION_PROPERTY,
 } from "@formulavize/compiler-frontend-fiz/constants";
-import { BACKGROUND_COLOR_PROPERTY, LAYOUT_PROPERTY } from "./constants";
-import { getLayoutOptionKeys } from "./cyLayoutSchema";
-import { CYTOSCAPE_LAYOUT_NAMES, resolveLayoutName } from "./layouts";
+import { BACKGROUND_COLOR_PROPERTY, LAYOUT_PROPERTY } from "./constants.js";
+import { getLayoutOptionKeys } from "./cyLayoutSchema.js";
+import { CYTOSCAPE_LAYOUT_NAMES, resolveLayoutName } from "./layouts/index.js";
 
 // Cytoscape properties sourced from https://js.cytoscape.org/#style
 
