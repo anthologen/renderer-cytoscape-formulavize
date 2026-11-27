@@ -84,7 +84,7 @@
   },
   "devDependencies": {
     "@formulavize/compiler-frontend-fiz": "^1.0.0",
-    "@formulavize/renderer-api-formulavize": "link:../renderer-api-formulavize",
+    "@formulavize/renderer-api-formulavize": "^1.0.0",
     "@napi-rs/canvas": "^1.1.0",
     "@types/cytoscape-dagre": "^2.3.4",
     "@types/file-saver": "^2.0.7",
