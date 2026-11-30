@@ -84,12 +84,12 @@ lives behind its own entry point rather than in `./index`. `jsdom` and
 `layout` in the directive block selects node placement. Each layout takes its
 own options, specified as that layout's own documentation names them.
 
-| Layout         | Behaviour                                                             |
-| -------------- | --------------------------------------------------------------------- |
-| `dagre`        | Automatic (default); hierarchical; loosely follows statement order    |
-| `breadthfirst` | Automatic; Cytoscape built-in; **ignores namespaces**                 |
-| `elk`          | Automatic; Eclipse Layout Kernel; best model-order preservation       |
-| `manual`       | Layout manager off; manually position nodes by dragging               |
+| Layout         | Behaviour                                                          |
+| -------------- | ------------------------------------------------------------------ |
+| `dagre`        | Automatic (default); hierarchical; loosely follows statement order |
+| `breadthfirst` | Automatic; Cytoscape built-in; **ignores namespaces**              |
+| `elk`          | Automatic; Eclipse Layout Kernel; best model-order preservation    |
+| `manual`       | Layout manager off; manually position nodes by dragging            |
 
 `cytoscape-dagre` and `cytoscape-elk` are loaded with a dynamic `import()` on
 first use, so a recipe that never asks for ELK never pays for elkjs — the
