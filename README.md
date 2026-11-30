@@ -1,8 +1,9 @@
 # @formulavize/renderer-cytoscape-formulavize
 
 The [Cytoscape.js](https://js.cytoscape.org/) renderer for
-[formulavize](https://github.com/formulavize). It draws a compiled fiz `Dag` as
-an interactive graph, and is the default renderer the app ships with.
+[formulavize](https://github.com/formulavize/editor-formulavize).
+It draws a compiled fiz `Dag` as an interactive graph, and is the default
+renderer the app ships with.
 
 It implements
 [`@formulavize/renderer-api-formulavize`](https://github.com/formulavize/renderer-api-formulavize),
@@ -18,8 +19,8 @@ A recipe selects and configures it with a renderer directive:
 }
 
 t = fetch()
-p = purée(t)
-r = combine(p)
+c = chop(t)
+p = purée(c)
 ```
 
 ## Install
@@ -28,13 +29,13 @@ r = combine(p)
 pnpm add @formulavize/renderer-cytoscape-formulavize
 ```
 
-`vue`, `@formulavize/renderer-api-formulavize` and
-`@formulavize/compiler-frontend-fiz` are peer dependencies — the host supplies
-them, so `Dag` and the contract types are the same types on both sides of the
-boundary.
+`vue`, `@formulavize/renderer-api-formulavize`, and
+`@formulavize/compiler-frontend-fiz` are peer dependencies. This ensures the
+host and renderer share the same Vue runtime, `Dag` implementation, and
+renderer contract types.
 
 `jsdom` and `@napi-rs/canvas` are **optional** peers, needed only for headless
-rendering (below). A browser-only consumer can leave them out.
+rendering. A browser-only consumer can leave them out.
 
 ## Register it
 
@@ -52,7 +53,7 @@ export const defaultRendererPlugins = [cytoscapePlugin /*, … */];
 | `./meta`     | `cytoscapeRendererMeta` — the descriptor, plus the completions | Nothing browser-only                        |
 | `./headless` | `cytoscapeHeadlessPlugin`, `renderDagToBytes`                  | `jsdom` + a canvas backend                  |
 
-The split is deliberate and load bearing. `./index` pulls in a component that
+The split is intentional and essential. `./index` pulls in a component that
 reaches for `window` the moment it loads, so anything running outside a browser
 must import `./meta` or `./headless` instead — which is exactly what the CLI
 does.
@@ -74,28 +75,27 @@ const bytes = await renderDagToBytes(dag, {
 });
 ```
 
-This installs jsdom globals and a canvas backend, then loads Cytoscape — which
-is why it lives behind its own entry point rather than in `./index`, and why
-`jsdom` and `@napi-rs/canvas` are optional peers you supply only if you need
-this path.
+This installs jsdom globals and a canvas backend, then loads Cytoscape, so it
+lives behind its own entry point rather than in `./index`. `jsdom` and
+`@napi-rs/canvas` are optional peers you supply only if you need this path.
 
 ## Layouts
 
 `layout` in the directive block selects node placement. Each layout takes its
-own options, named as that layout's own documentation names them.
+own options, specified as that layout's own documentation names them.
 
-| Layout         | Positions nodes         | Notes                                                |
-| -------------- | ----------------------- | ---------------------------------------------------- |
-| `dagre`        | Automatically (default) | Hierarchical; loosely follows statement order        |
-| `breadthfirst` | Automatically           | Cytoscape built-in; **ignores namespaces**           |
-| `elk`          | Automatically           | Eclipse Layout Kernel; best model-order preservation |
-| `manual`       | You do, by dragging     | Turns the layout manager off                         |
+| Layout         | Behaviour                                                             |
+| -------------- | --------------------------------------------------------------------- |
+| `dagre`        | Automatic (default); hierarchical; loosely follows statement order    |
+| `breadthfirst` | Automatic; Cytoscape built-in; **ignores namespaces**                 |
+| `elk`          | Automatic; Eclipse Layout Kernel; best model-order preservation       |
+| `manual`       | Layout manager off; manually position nodes by dragging               |
 
 `cytoscape-dagre` and `cytoscape-elk` are loaded with a dynamic `import()` on
 first use, so a recipe that never asks for ELK never pays for elkjs — the
 published build keeps those as separate chunks.
 
-ELK option ids are dotted, but a fiz property name cannot contain `.`, so they
+ELK option ids are dotted, but a fiz property names cannot contain `.`, so they
 are written with dashes and rewritten on the way out:
 
 ```
@@ -111,14 +111,14 @@ same rewriting, which keeps the whole ELK option namespace reachable.
 
 ## Directives are never validated
 
-Directive keys and values are read by this renderer, not by the compiler. A key
+Directive keys and values are read by the renderer, not by the compiler. A key
 it does not know is ignored, a value that fails to parse is dropped so the
 default applies, and an unrecognized `layout` name falls back to `dagre`. A typo
 changes nothing rather than breaking the recipe.
 
 ## Editor completions
 
-The renderer states its own vocabulary — the Cytoscape style property names and
+This renderer states its own vocabulary — the Cytoscape style property names and
 the directive keys each layout accepts — through the contract's `completions`
 field, in `src/completions.ts`. The editor offers whatever this returns without
 holding any Cytoscape vocabulary of its own.
