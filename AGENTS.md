@@ -123,16 +123,22 @@ Types come from `vue-tsc`, not `tsc` — plain `tsc` cannot read a `.vue` file.
 one directory import names its index explicitly (`./layouts/index.js`), which is
 what makes the emitted ESM resolvable under Node.
 
-### The `inlineSfcStyles` plugin
+### Inlining the SFC styles
 
 A lib-mode build extracts the SFC's `<style>` block into a `.css` asset nothing
-imports, which would leave the renderer **silently unstyled** in a consumer. The
-local `inlineSfcStyles` plugin in `vite.config.ts` folds that CSS into the chunk
-carrying the component and drops the asset.
+imports, which would leave the renderer **silently unstyled** in a consumer.
+`vite-plugin-css-injected-by-js` in `vite.config.ts` folds that CSS into the
+chunk carrying the component and drops the asset. This replaced a hand-rolled
+`inlineSfcStyles` plugin; the output is byte-identical apart from a stray
+`/*$vite$:1*/` marker the plugin strips.
 
-It only touches chunks whose `moduleIds` include a `.vue` file, which keeps
-`dist/meta.js` free of any reference to `document`. After a build, confirm the
-boundary held:
+`relativeCSSInjection: true` is what makes it inject per chunk, into only the
+chunks that imported CSS, which keeps `dist/meta.js` free of any reference to
+`document`. It also makes the injection self-limiting, so no de-duplication
+marker is needed — `attributes` only labels the `<style>` tag for
+debuggability. The plugin logs that it overrides `build.cssCodeSplit` to
+`true`; that is required by relative injection and is expected. After a build,
+confirm the boundary held:
 
 ```sh
 grep -l data-formulavize-renderer-styles dist/*.js   # expect only dist/index.js
