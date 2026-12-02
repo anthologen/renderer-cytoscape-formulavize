@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/formulavize/renderer-cytoscape-formulavize/compare/v1.0.0...v1.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* make vue an optional peer dependency ([6bf5358](https://github.com/formulavize/renderer-cytoscape-formulavize/commit/6bf53587d4aacdfafac8c1c538e76d646ab5d818))
+* make vue an optional peer dependency ([a205739](https://github.com/formulavize/renderer-cytoscape-formulavize/commit/a2057390837865691984b2c550487608119519b5))
+
 ## 1.0.0 (2026-12-01)
 
 
