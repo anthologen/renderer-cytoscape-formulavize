@@ -34,6 +34,10 @@ pnpm add @formulavize/renderer-cytoscape-formulavize
 host and renderer share the same Vue runtime, `Dag` implementation, and
 renderer contract types.
 
+`vue` is an **optional** peer: the drawing component needs it, but `./meta` and
+`./headless` do not, so a command line consumer can render without installing
+Vue. An app that imports the plugin from `.` still has to supply it.
+
 `jsdom` and `@napi-rs/canvas` are **optional** peers, needed only for headless
 rendering. A browser-only consumer can leave them out.
 

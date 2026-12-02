@@ -100,10 +100,19 @@ If you add something a headless caller could need, it goes on the **descriptor**
   `@formulavize/compiler-frontend-fiz` are **peerDependencies** so the host
   supplies one copy of each. Two copies of the compiler frontend would make
   `Dag` two unrelated types.
-- `jsdom` and `@napi-rs/canvas` are **optional** peers. They are reached only by
-  `headless.ts`, and making them optional keeps a browser-only consumer from
-  installing a DOM implementation it will never load. The headless caller — the
-  CLI — supplies them.
+- `vue` is an **optional** peer, which is not the same claim
+  `renderer-api-formulavize` makes with the same word. There, `vue` is reached
+  only by an `import type`, so it is never needed at runtime. Here the `.`
+  entry genuinely needs it: `CytoscapeRenderer.vue` imports it to run. It is
+  optional because `./meta` and `./headless` do not, and those are the whole
+  surface a node-side consumer such as `cli-formulavize` touches — it would
+  otherwise have to install Vue to render a PNG in a terminal. The trade is
+  deliberate: an app that imports `.` without Vue installed now fails when it
+  loads the component rather than warning at install time.
+- `jsdom` and `@napi-rs/canvas` are **optional** peers for the same reason in
+  the other direction. They are reached only by `headless.ts`, so a
+  browser-only consumer never installs a DOM implementation it will not load.
+  The headless caller — the CLI — supplies them.
 - Everything Cytoscape (`cytoscape`, the four extensions, `@floating-ui/dom`),
   plus `file-saver`, `ts-pattern` and `zod`, are real dependencies: they are
   this renderer's own business.
