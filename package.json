@@ -1,6 +1,6 @@
 {
   "name": "@formulavize/renderer-cytoscape-formulavize",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "Cytoscape.js renderer for formulavize: draws a compiled fiz Dag as an interactive graph",
   "keywords": [
     "fiz",
