@@ -63,9 +63,57 @@ describe("diffCyElements", () => {
     };
     const diff = diffCyElements(oldElements, newElements);
     expect(diff.nodesToUpdate).toEqual([
-      { id: "n1", data: { id: "n1", name: "b" }, classes: undefined },
+      {
+        id: "n1",
+        data: { id: "n1", name: "b" },
+        removedDataKeys: [],
+        classes: "",
+      },
     ]);
     expect(diff.topologyChanged).toBe(false);
+  });
+
+  test("dropped node classes produce an update stating no classes", () => {
+    // An element whose last style tag was deleted has no `classes` key at all,
+    // so the update has to say "" rather than leave the field out.
+    const oldElements: ElementsDefinition = {
+      nodes: [{ data: { id: "n1", name: "a" }, classes: "foo" }],
+      edges: [],
+    };
+    const newElements: ElementsDefinition = {
+      nodes: [{ data: { id: "n1", name: "a" } }],
+      edges: [],
+    };
+    const diff = diffCyElements(oldElements, newElements);
+    expect(diff.nodesToUpdate).toEqual([
+      {
+        id: "n1",
+        data: { id: "n1", name: "a" },
+        removedDataKeys: [],
+        classes: "",
+      },
+    ]);
+    expect(diff.topologyChanged).toBe(false);
+  });
+
+  test("dropped data keys are reported for removal", () => {
+    const oldElements: ElementsDefinition = {
+      nodes: [{ data: { id: "n1", name: "a", lineagePath: "/x" } }],
+      edges: [],
+    };
+    const newElements: ElementsDefinition = {
+      nodes: [{ data: { id: "n1", name: "a" } }],
+      edges: [],
+    };
+    const diff = diffCyElements(oldElements, newElements);
+    expect(diff.nodesToUpdate).toEqual([
+      {
+        id: "n1",
+        data: { id: "n1", name: "a" },
+        removedDataKeys: ["lineagePath"],
+        classes: "",
+      },
+    ]);
   });
 
   test("changed node classes produces update without topology change", () => {
@@ -79,7 +127,12 @@ describe("diffCyElements", () => {
     };
     const diff = diffCyElements(oldElements, newElements);
     expect(diff.nodesToUpdate).toEqual([
-      { id: "n1", data: { id: "n1", name: "a" }, classes: "bar" },
+      {
+        id: "n1",
+        data: { id: "n1", name: "a" },
+        removedDataKeys: [],
+        classes: "bar",
+      },
     ]);
     expect(diff.topologyChanged).toBe(false);
   });
@@ -146,7 +199,8 @@ describe("diffCyElements", () => {
       {
         id: "e1",
         data: { id: "e1", source: "n1", target: "n2", name: "y" },
-        classes: undefined,
+        removedDataKeys: [],
+        classes: "",
       },
     ]);
   });
