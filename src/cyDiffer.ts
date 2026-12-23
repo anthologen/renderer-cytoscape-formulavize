@@ -14,13 +14,15 @@ type ElementDataDef = NodeDataDefinition | EdgeDataDefinition;
 export interface NodeUpdate {
   id: ElementId;
   data: ElementDataDef;
-  classes?: string;
+  removedDataKeys: string[];
+  classes: string;
 }
 
 export interface EdgeUpdate {
   id: ElementId;
   data: ElementDataDef;
-  classes?: string;
+  removedDataKeys: string[];
+  classes: string;
 }
 
 export interface CyDiffResult {
@@ -55,23 +57,32 @@ function dataEqual(a: ElementDataDef, b: ElementDataDef): boolean {
   return true;
 }
 
-function normalizeClasses(
-  classes: string | string[] | undefined,
-): string | undefined {
-  if (classes === undefined) return undefined;
+// An element that carries no style tags has no `classes` key at all, so the
+// absent and the empty case have to normalize alike: the update then always
+// states the full class list and never leaves clearing to a caller.
+function normalizeClasses(classes: string | string[] | undefined): string {
+  if (classes === undefined) return "";
   if (Array.isArray(classes)) return classes.join(" ");
   return classes;
+}
+
+function removedDataKeys(
+  oldData: ElementDataDef,
+  newData: ElementDataDef,
+): string[] {
+  return Object.keys(oldData).filter((key) => !(key in newData));
 }
 
 function elementChanged(
   oldEl: ElementDef,
   newEl: ElementDef,
-): { changed: boolean; newClasses: string | undefined } {
+): { changed: boolean; newClasses: string; removedDataKeys: string[] } {
   const oldClasses = normalizeClasses(oldEl.classes);
   const newClasses = normalizeClasses(newEl.classes);
   return {
     changed: !dataEqual(oldEl.data, newEl.data) || oldClasses !== newClasses,
     newClasses,
+    removedDataKeys: removedDataKeys(oldEl.data, newEl.data),
   };
 }
 
@@ -107,11 +118,15 @@ export function diffCyElements(
       nodesToAdd.push(newNode as NodeDefinition);
       topologyChanged = true;
     } else {
-      const { changed, newClasses } = elementChanged(oldNode, newNode);
+      const { changed, newClasses, removedDataKeys } = elementChanged(
+        oldNode,
+        newNode,
+      );
       if (changed) {
         nodesToUpdate.push({
           id,
           data: newNode.data as ElementDataDef,
+          removedDataKeys,
           classes: newClasses,
         });
       }
@@ -140,11 +155,15 @@ export function diffCyElements(
         edgesToAdd.push(newEdge as EdgeDefinition);
         topologyChanged = true;
       } else {
-        const { changed, newClasses } = elementChanged(oldEdge, newEdge);
+        const { changed, newClasses, removedDataKeys } = elementChanged(
+          oldEdge,
+          newEdge,
+        );
         if (changed) {
           edgesToUpdate.push({
             id,
             data: newEdge.data as ElementDataDef,
+            removedDataKeys,
             classes: newClasses,
           });
         }
@@ -173,8 +192,16 @@ export function applyDataUpdates(cy: Core, diff: CyDiffResult): void {
   cy.batch(() => {
     for (const upd of [...diff.nodesToUpdate, ...diff.edgesToUpdate]) {
       const ele = cy.getElementById(upd.id);
+      // Both of Cytoscape's setters here are additive: `data` merges and
+      // leaves a dropped key in place, and only a class list that is passed
+      // replaces the element's own. So whatever the recipe no longer declares
+      // has to be cleared outright, or a deleted `key: value` and a deleted
+      // `#tag` both keep styling the element until the next full rebuild.
+      if (upd.removedDataKeys.length > 0) {
+        ele.removeData(upd.removedDataKeys.join(" "));
+      }
       ele.data(upd.data);
-      if (upd.classes !== undefined) ele.classes(upd.classes);
+      ele.classes(upd.classes);
     }
   });
 }

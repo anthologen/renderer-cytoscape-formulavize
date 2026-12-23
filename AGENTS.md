@@ -87,6 +87,16 @@ If you add something a headless caller could need, it goes on the **descriptor**
   dependency. A static import here would put elkjs in everyone's bundle.
 - **`cyExport.ts` is shared** by the component's download path and the headless
   path so an app export and a CLI export produce identical bytes.
+- **`cyDiffer.ts`'s update must state the whole element, not just what
+  changed.** Cytoscape's `ele.data()` merges and `ele.classes()` only replaces
+  the list it is given, so an update that leaves a field out leaves the old
+  value in place. That is why `NodeUpdate`/`EdgeUpdate` carry a `classes`
+  string that is `""` rather than absent when an element declares no style
+  tags, and a `removedDataKeys` list. Without it, deleting the last `#tag` from
+  a call left the node wearing the class while the tag's declaration — and so
+  its stylesheet rule — was still there, and the node kept its styling until
+  something else changed the topology.
+
 - **`shims-cytoscape-ext.d.ts`** is an ambient `declare module "cytoscape-elk"`
   for a package that ships no typings. It is build-time only: nothing in the
   emitted `.d.ts` files references `cytoscape-elk`, so a consumer does not need

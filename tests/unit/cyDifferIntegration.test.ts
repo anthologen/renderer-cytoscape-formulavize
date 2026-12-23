@@ -4,6 +4,7 @@ import cytoscape, { Core, ElementsDefinition } from "cytoscape";
 import { Compiler } from "@formulavize/compiler-frontend-fiz/driver";
 import { Dag } from "@formulavize/compiler-frontend-fiz/dag";
 import { makeCyElements } from "src/cyGraphFactory";
+import { makeCyStylesheets } from "src/cyStyleSheetsFactory";
 
 describe("diffCyElements integration", () => {
   test("diff from empty to tree produces correct adds", async () => {
@@ -160,6 +161,40 @@ describe("diffCyElements integration", () => {
     }
   });
 
+  test("deleting a style tag usage stops styling the node", async () => {
+    // The tag declaration stays, so its class rule is still in the stylesheet:
+    // only clearing the node's own class can take the styling off it.
+    const compiler = new Compiler();
+    const declaration = '#sweet{ shape: "hexagon" }\n';
+    const tagged = await compiler.compileFromSource(
+      declaration + "honey(){ #sweet }",
+    );
+    const untagged = await compiler.compileFromSource(
+      declaration + "honey(){ }",
+    );
+    const taggedElements = makeCyElements(tagged.DAG);
+    const untaggedElements = makeCyElements(untagged.DAG);
+
+    // styleEnabled, which headless mode otherwise turns off, so the assertion
+    // below reads the shape Cytoscape actually computed.
+    const cy = cytoscape({ headless: true, styleEnabled: true });
+    cy.add(taggedElements);
+    cy.style(makeCyStylesheets(tagged.DAG)).update();
+    const node = cy.getElementById("root-n-honey-0");
+    expect(node.hasClass("sweet")).toBe(true);
+    expect(node.style("shape")).toBe("hexagon");
+
+    const diff = diffCyElements(taggedElements, untaggedElements);
+    expect(diff.topologyChanged).toBe(false);
+    applyDataUpdates(cy, diff);
+    cy.style(makeCyStylesheets(untagged.DAG)).update();
+
+    expect(node.hasClass("sweet")).toBe(false);
+    expect(node.style("shape")).not.toBe("hexagon");
+
+    cy.destroy();
+  });
+
   test("recompiling same source produces empty diff", async () => {
     const compiler = new Compiler();
     const source = "a(a(a(), a()), a(a(), a()))";
@@ -267,6 +302,38 @@ describe("applyDataUpdates", () => {
 
     expect(diff.topologyChanged).toBe(true);
     expect(cy.nodes().length).toBe(1);
+  });
+
+  test("clears classes an element no longer declares", () => {
+    const oldElements: ElementsDefinition = {
+      nodes: [{ data: { id: "n1" }, classes: "foo" }],
+      edges: [],
+    };
+    const newElements: ElementsDefinition = {
+      nodes: [{ data: { id: "n1" } }],
+      edges: [],
+    };
+
+    const { diff, cy } = applyDataUpdateScenario(oldElements, newElements);
+
+    expect(diff.topologyChanged).toBe(false);
+    expect(cy.getElementById("n1").classes()).toEqual([]);
+  });
+
+  test("clears data keys an element no longer declares", () => {
+    const oldElements: ElementsDefinition = {
+      nodes: [{ data: { id: "n1", name: "a", lineagePath: "/x" } }],
+      edges: [],
+    };
+    const newElements: ElementsDefinition = {
+      nodes: [{ data: { id: "n1", name: "a" } }],
+      edges: [],
+    };
+
+    const { diff, cy } = applyDataUpdateScenario(oldElements, newElements);
+
+    expect(diff.topologyChanged).toBe(false);
+    expect(cy.getElementById("n1").data("lineagePath")).toBeUndefined();
   });
 
   test("no-op on empty diff", () => {
