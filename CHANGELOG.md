@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2](https://github.com/formulavize/renderer-cytoscape-formulavize/compare/v1.0.1...v1.0.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **cyDiffer:** diff detects removed styles then drops them ([bc53338](https://github.com/formulavize/renderer-cytoscape-formulavize/commit/bc53338caaeaaf8b371cb2073645961280d8e5a3))
+* **cyDiffer:** diff detects removed styles then drops them ([d9cc6b9](https://github.com/formulavize/renderer-cytoscape-formulavize/commit/d9cc6b9d919ea08219d7ce2eddd286e48fcc7cbf))
+
 ## [1.0.1](https://github.com/formulavize/renderer-cytoscape-formulavize/compare/v1.0.0...v1.0.1) (2026-12-02)
 
 
