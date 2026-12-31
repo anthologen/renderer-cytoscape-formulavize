@@ -137,6 +137,8 @@ resolves without per-module bookkeeping. `external` rejects anything that is not
 a relative or absolute path, so no dependency or peer is bundled in.
 
 Types come from `vue-tsc`, not `tsc` — plain `tsc` cannot read a `.vue` file.
+It pins `typescript` to 6; see "Pending: replace vue-tsc with
+`@vue/content-mapper`" below.
 
 `src` modules import each other relatively **with `.js` extensions**, and the
 one directory import names its index explicitly (`./layouts/index.js`), which is
@@ -167,6 +169,94 @@ grep -c 'document\.' dist/meta.js                    # expect 0
 (`dist/headless.js` legitimately touches `document` — that is its own jsdom
 setup, not injected styles.)
 
+## Pending: replace vue-tsc with `@vue/content-mapper`
+
+`typescript` is held at `^6`, and **ncu proposes `^7` on every run: reject it**
+until the steps below are taken. `vue-tsc` 3 loads `typescript/lib/tsc`, which
+TypeScript 7 no longer ships, so `build:types` fails with
+`ERR_PACKAGE_PATH_NOT_EXPORTED` (its `typescript: >=5.0.0` peer range does not
+say so). Its replacement is `@vue/content-mapper`, Vue language tools v4: a
+TypeScript 7.1 content mapper that `tsc` itself loads, so there is no wrapper
+binary any more.
+
+### When to do it
+
+ncu does not report `@vue/content-mapper`, since it is not a dependency yet.
+When ncu offers `typescript` 7, check it by hand:
+
+```sh
+npm view @vue/content-mapper dist-tags
+```
+
+Act once `latest` is a 4.x **without** a prerelease suffix — at the time of
+writing, `latest` points at `4.0.0-alpha.0`, so the tag alone is not proof —
+and vuejs/language-tools#6170, the v4 PR, has merged. Re-read the package
+README's "Configuration" section first: it states the TypeScript and Node
+versions it needs (7.1 or later, and Node 20.19 or 22.12 or later, as of
+alpha.21).
+
+### Steps
+
+1. `pnpm remove vue-tsc`, then
+   `pnpm add -D typescript@^7 @vue/content-mapper@^4`.
+2. In `tsconfig.json`, beside `compilerOptions` (not inside it), add:
+
+   ```jsonc
+   "contentMappers": [
+     { "package": "@vue/content-mapper", "extensions": [".vue"], "include": ["src/**/*"] }
+   ]
+   ```
+
+   `tsconfig.build.json` inherits it through `extends`. `include` keeps a
+   dependency's compiled `.vue` files out of the mapper, which the README warns
+   would otherwise hide types that only their declarations export.
+
+3. Change `build:types` to `tsc --runExternalCode -p tsconfig.build.json`. The
+   flag is what lets `tsc` run the mapper, which is code from `node_modules`
+   executing inside the type checker.
+4. Update the docs that name `vue-tsc`: the `build:types` line under "Build and
+   test commands", the "Types come from `vue-tsc`" paragraph in "Build
+   details", and the build line in `README.md`. Then delete this section.
+
+### What changes in `dist/`
+
+The component's declaration is emitted as `CytoscapeRenderer.d.vue.ts` rather
+than `CytoscapeRenderer.vue.d.ts`. Nothing else should notice: no other `.d.ts`
+in `dist/` references it (the component is compiled into `index.js` and typed
+through the public API), and no `CytoscapeRenderer.vue.js` exists, so the
+`"./*"` subpath never made `.vue` importable at runtime. A TypeScript consumer
+importing the `.vue` file directly would need `allowArbitraryExtensions`
+(TS6263), and none does. The component's type gains a `__VLS_helpers`
+intersection for fallthrough attributes; the other declaration files are
+unchanged.
+
+### Verifying
+
+```sh
+pnpm build && pnpm test && pnpm test:format
+pnpm exec tsc --runExternalCode -p tsconfig.json --noEmit   # tests included
+```
+
+Diff `dist/*.d.ts` against a build from before the change: only the component's
+file should differ. v4's template checks are always strict, so new errors are
+possible.
+
+Then re-run the two boundary checks under "Inlining the SFC styles". The build
+change does not touch `vite build`, but `dist/meta.js` and `dist/headless.js`
+are what the CLI loads under Node's ESM loader, so confirm they still import:
+`node -e 'import("./dist/headless.js").then(m => console.log(Object.keys(m)))'`.
+
+A trial on a scratch copy on 2026-12-31 (TypeScript 7.1.2, `@vue/content-mapper`
+4.0.0-alpha.21) emitted all declarations, with both renderers' `build:types`
+passing and renderer-cytoscape type-checking with 0 errors.
+
+### Outside this repo
+
+`editor-formulavize` builds with `vue-tsc --noEmit` and is blocked separately:
+`typescript-eslint` peers `typescript <6.1.0`. The mapper's README covers that
+case by installing TypeScript 7.1 under the alias `@typescript/native`
+(`@typescript/native@npm:typescript@^7.1`) while `typescript` stays on 6.
+
 ## Testing instructions
 
 `tests/unit/*.test.ts`, run by vitest, 237 tests. Tests import this package's
@@ -182,12 +272,61 @@ Conventional commits; they feed release-please, which opens the version-bump PR.
 
 ## Publishing
 
-Manual:
+Automated, the same way as the other formulavize packages. release-please
+reads the conventional commits on `main` and keeps a release PR open that bumps
+`package.json`, writes `CHANGELOG.md` and, once merged, tags `vX.Y.Z` and cuts
+a GitHub release. The `publish` job in the same workflow
+(`.github/workflows/release-please.yml`) then checks out that tag and runs
+`npm stage publish --access public --provenance`.
+
+That **stages** the version rather than publishing it: it sits in the registry
+unavailable to installs until a maintainer approves it, with 2FA, so every
+release has a human in the loop:
 
 ```sh
-pnpm install && pnpm build && pnpm test
+npm stage list @formulavize/renderer-cytoscape-formulavize
+npm stage download <stage-id>   # optional: inspect the tarball
+npm stage approve <stage-id>    # or: npm stage reject <stage-id>
+```
+
+A staged version holds its version number, so a bad stage must be rejected
+before the same version can be staged again.
+
+It is a job in that workflow, not a separate `on: release` workflow, on
+purpose: a release created with `GITHUB_TOKEN` does not trigger other
+workflows, so a `release: published` trigger would never fire for
+release-please's releases.
+
+It authenticates with npm **trusted publishing** (OIDC, `id-token: write`), so
+there is no `NPM_TOKEN` secret. `--provenance` is passed explicitly because
+`npm stage publish` defaults it to false. That needs a trusted publisher on
+npmjs.com for `@formulavize/renderer-cytoscape-formulavize`: repository
+`formulavize/renderer-cytoscape-formulavize`, workflow `release-please.yml`, no
+environment, and **"Allow npm publish" left unticked** — the workflow only ever
+runs `npm stage publish`, which is always allowed, and leaving direct publish
+off is what npm recommends. Renaming the workflow file breaks publishing until
+that setting is updated. `npm stage` is recent: it was verified against npm
+11.19 (Node 26.7), and the job relies on the npm bundled with the Node 26 that
+`setup-node` resolves. Provenance also requires `repository.url` in
+`package.json` to keep matching the repository.
+
+A manual fallback, from the tagged commit:
+
+```sh
 pnpm publish --access public
 ```
+
+release-please runs from a manifest config: `release-please-config.json` holds
+the settings and `.release-please-manifest.json` the current version, which each
+release PR bumps along with `package.json`. Do not edit either version by hand.
+`include-component-in-tag` is `false` so tags stay plain `vX.Y.Z`, like
+`v1.0.2`; manifest mode otherwise defaults to
+`renderer-cytoscape-formulavize-vX.Y.Z`, which would not match the existing
+tags. No `bootstrap-sha` is needed: `v1.0.2` was itself cut by release-please,
+so the first release PR starts from that tag.
+
+`prepack` is `run-s build test`, so packing or publishing rebuilds and retests
+first — a stale `dist/` cannot be published by accident.
 
 `@formulavize/renderer-api-formulavize` must be published **before** this
 package. Consumers resolve from the registry, not a workspace link, so local

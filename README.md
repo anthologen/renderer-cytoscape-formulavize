@@ -1,5 +1,7 @@
 # @formulavize/renderer-cytoscape-formulavize
 
+[![npm version](https://img.shields.io/npm/v/@formulavize/renderer-cytoscape-formulavize)](https://www.npmjs.com/package/@formulavize/renderer-cytoscape-formulavize)
+
 The [Cytoscape.js](https://js.cytoscape.org/) renderer for
 [formulavize](https://github.com/formulavize/editor-formulavize).
 It draws a compiled fiz `Dag` as an interactive graph, and is the default
