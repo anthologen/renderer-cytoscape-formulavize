@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/formulavize/renderer-cytoscape-formulavize/compare/v1.0.2...v1.0.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ci:** add npm publish ci and trigger initial release ([#7](https://github.com/formulavize/renderer-cytoscape-formulavize/issues/7)) ([14d4586](https://github.com/formulavize/renderer-cytoscape-formulavize/commit/14d458693d775f9b87cf6a06e0ded49e782acb6e))
+
 ## [1.0.2](https://github.com/formulavize/renderer-cytoscape-formulavize/compare/v1.0.1...v1.0.2) (2026-12-23)
 
 
